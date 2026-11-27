@@ -46,3 +46,20 @@ The user-supplied bird-and-parcel icon is used unchanged in the header, footer, 
 - Temporary responsive QA fixture removed before publication.
 
 New Site is owner-private by default. Audience changes are managed through Sites.
+
+
+## Nigerian marketplace policies (27 November 2026)
+
+Public, bilingual English/Arabic pages for the Nigerian marketplace:
+
+- `/acceptable-use.html`
+- `/shipping.html`
+- `/returns.html`
+
+The homepage footer links to all three. `policy.js` supports `?lang=en` and `?lang=ar`, respects the existing language preference, and keeps both translations readable without JavaScript. `policy-styles.css` is scoped to the policy pages.
+
+Content is based on the mobile app Terms of Service (`src/app/terms.tsx`, blob `66615e9273cc789a914759aed261fa0e997dd962`, also present on the V12 production release branch), and the owner's operational explanations on 27 November 2026. The app source contains general acceptable-use and delivery terms, not standalone shipping or returns policies; these pages expand those terms rather than claiming to copy three existing documents. They cover Nigeria and do not change Malaysian pricing or payment rules.
+
+The wallet is explicitly described as inactive for real money. The proposed hold-until-fulfilment and vendor settlement flow is not represented as an active or approved escrow service. No new refund deadline or unconditional refund guarantee is introduced; legal consumer rights remain unaffected. Background references consulted: [FCCPC consumer rights](https://fccpc.gov.ng/consumers/consumer-rights-responsibilities/rights-responsibilities/) and [Paystack acceptable use](https://paystack.com/terms).
+
+These are static content changes only: no app/backend, payment processing, keys, settlement settings or database changes are included. Publish through the existing GitHub Pages workflow on `main`.

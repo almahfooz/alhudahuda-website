@@ -24,6 +24,10 @@
     metaDescription: 'Discover alhudahuda, your online Arabian marketplace. Explore the app, our markets in Malaysia and Nigeria, and onboarding for customers, merchants and delivery partners. Oman and Indonesia are coming soon.'
   });
   const arabic = {
+    "policyAcceptable-Use": "سياسة الاستخدام المقبول",
+    "policyShipping": "سياسة الشحن والتوصيل",
+    "policyReturns": "سياسة الإرجاع واسترداد الأموال",
+
     skip:'انتقل إلى المحتوى', mainNav:'التنقل الرئيسي', mobileNav:'قائمة الهاتف',
     navDiscover:'اكتشف', navHow:'كيف يعمل', navMarkets:'أسواقنا', navJoin:'انضم إلينا', navFaq:'الأسئلة الشائعة',
     getApp:'احصل على التطبيق', openMenu:'افتح القائمة', closeMenu:'أغلق القائمة',
@@ -174,6 +178,11 @@
     toggle.querySelector('span').lang = language === 'en' ? 'ar' : 'en';
     toggle.setAttribute('aria-label',language === 'en' ? 'Switch to Arabic' : 'التبديل إلى الإنجليزية');
     $$('[data-lang]').forEach(el => el.setAttribute('aria-pressed',String(el.dataset.lang === language)));
+    $$('[data-policy-link]').forEach(el => {
+      const url = new URL(el.getAttribute('href'), location.href);
+      url.searchParams.set('lang', language);
+      el.setAttribute('href', url.pathname + url.search);
+    });
     document.title = t('pageTitle');
     $('meta[name="description"]').content = t('metaDescription');
     $('meta[property="og:title"]').content = t('pageTitle');
