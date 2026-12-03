@@ -1,0 +1,23 @@
+/* Four hero slides, using the existing bilingual brand layout. */
+.hero-carousel-stage { display: grid; }
+.hero-carousel-stage > .hero-slide { grid-area: 1 / 1; align-self: center; }
+.hero-carousel-stage > .hero-slide[hidden] { display: none !important; }
+.hero-carousel.is-ready .hero-carousel-stage > .hero-slide[hidden] { display: grid !important; visibility: hidden; pointer-events: none; }
+.hero-carousel .hero-banner-visual { min-width: 0; display: flex; align-items: center; }
+.hero-carousel .hero-banner-image { display: block; width: 100%; height: auto; border-radius: 120px 120px 8px 8px; box-shadow: 0 16px 36px #153a3012; }
+.hero-carousel .hero-slide-heading { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(42px, 4.6vw, 78px); letter-spacing: -1.8px; line-height: 1.08; margin: 0 0 24px; color: var(--green, #073b3a); }
+html[lang=ar] .hero-carousel .hero-slide-heading { font-family: 'Noto Sans Arabic', Tahoma, Arial, sans-serif; font-size: clamp(32px, 3.5vw, 58px); line-height: 1.5; letter-spacing: 0; }
+.hero-carousel-controls { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; padding-block: 0 24px; }
+.hero-carousel-controls[hidden] { display: none !important; }
+.hero-carousel-controls button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; border-radius: 24px; padding: 8px 13px; border: 1px solid #b9c9bc; background: transparent; color: #073b3a; font-size: 14px; cursor: pointer; }
+.hero-carousel-controls button:hover { background: #e4ece0; }
+.hero-carousel-controls button[aria-current=true] { background: #073b3a; border-color: #073b3a; color: white; }
+.hero-carousel-controls button:focus-visible { outline: 3px solid #17864e; outline-offset: 3px; }
+.hero-carousel-controls .carousel-step { font-size: 21px; padding: 6px 12px; }
+.hero-carousel-status { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media(max-width:700px) {
+  .hero-carousel .hero-banner-visual { margin: 0; }
+  .hero-carousel .hero-banner-image { border-radius: 80px 80px 8px 8px; max-height: 520px; object-fit: contain; }
+  .hero-carousel-controls { gap: 6px; padding-bottom: 20px; }
+  .hero-carousel-controls button { font-size: 12px; padding-inline: 10px; }
+}
