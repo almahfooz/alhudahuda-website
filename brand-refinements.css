@@ -153,3 +153,12 @@ html[lang=ar] .category p{font-size:16px}
   .brand{font-size:24px;padding:7px 8px 7px 6px;gap:7px}.brand-icon{width:31px;height:31px}.nav-actions{gap:10px}.language-button{font-size:13px}.nav-wrap{gap:10px}.hero-actions .text-link{font-size:14px}.hero-actions .button{font-size:15px;padding-inline:18px}.hero-visual,.hero-image-wrap{min-height:475px}.photo-note-title{font-size:24px}.photo-note div>span:last-child{font-size:12px}.benefits-inner>div{font-size:12px!important}.category h3{font-size:18px}.category p{font-size:15px}.market-card{padding:19px 13px}.market-card p{font-size:14px}.market-link{font-size:12px}.role-tabs button{font-size:13px}.download-card{padding-inline:22px}.store-button{flex-basis:130px;gap:8px;padding-inline:10px}.store-button strong{font-size:17px}.store-button small{font-size:10px}.store-icon{width:23px;height:23px}
   html[lang=ar] .hero-actions .text-link{font-size:13px}html[lang=ar] .photo-note-title{font-size:21px}html[lang=ar] .photo-note div>span:last-child{font-size:11px}html[lang=ar] .benefits-inner>div{font-size:11px!important}
 }
+
+/* Direct app-store download links below the footer brand. Preserve badge artwork. */
+.footer-store-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:18px;max-width:100%}
+.footer-store-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;flex:none;border-radius:6px}
+.footer-store-link img{display:block;max-width:100%;height:auto;object-fit:contain}
+.footer-store-apple img{width:135px}
+.footer-store-google img{width:162px}
+.footer-store-link:focus-visible{outline:3px solid #17864e;outline-offset:4px}
+.footer-store-link[hidden]{display:none!important}
