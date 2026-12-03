@@ -270,14 +270,13 @@
   }
   function updateStoreStatus() {
     const count = Number(Boolean(storeUrl('android'))) + Number(Boolean(storeUrl('ios')));
-    $('#store-status span:last-child').textContent = t(count === 2 ? 'readyLinks' : count === 1 ? 'partialLinks' : 'storePending');
     if(count) $('[data-i18n="faq4A"]').textContent = t('readyFaq');
-    // Footer links share the same configured destinations as the main download section.
-    $('[data-footer-store]').forEach(link => {
-      const url = storeUrl(link.dataset.footerStore);
+    // Download badges use the configured official store destinations.
+    $('[data-download-store]').forEach(link => {
+      const url = storeUrl(link.dataset.downloadStore);
       link.hidden = !url;
       if (url) link.href = url;
-      const apple = link.dataset.footerStore === 'ios';
+      const apple = link.dataset.downloadStore === 'ios';
       const label = language === 'ar'
         ? (apple ? 'تنزيل alhudahuda من App Store' : 'تنزيل alhudahuda من Google Play')
         : (apple ? 'Download alhudahuda on the App Store' : 'Get alhudahuda on Google Play');

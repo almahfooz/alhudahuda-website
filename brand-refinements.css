@@ -154,11 +154,12 @@ html[lang=ar] .category p{font-size:16px}
   html[lang=ar] .hero-actions .text-link{font-size:13px}html[lang=ar] .photo-note-title{font-size:21px}html[lang=ar] .photo-note div>span:last-child{font-size:11px}html[lang=ar] .benefits-inner>div{font-size:11px!important}
 }
 
-/* Direct app-store download links below the footer brand. Preserve badge artwork. */
-.footer-store-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:18px;max-width:100%}
-.footer-store-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;flex:none;border-radius:6px}
-.footer-store-link img{display:block;max-width:100%;height:auto;object-fit:contain}
-.footer-store-apple img{width:135px}
-.footer-store-google img{width:162px}
-.footer-store-link:focus-visible{outline:3px solid #17864e;outline-offset:4px}
-.footer-store-link[hidden]{display:none!important}
+/* Official store badges in the existing download card. */
+.download-store-badges{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:24px;max-width:100%}
+.download-store-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;flex:none;border-radius:6px;color:#fff}
+.download-store-link img{display:block;max-width:100%;height:auto;object-fit:contain;color:#fff}
+.download-store-apple img{width:150px}
+.download-store-google img{width:180px}
+.download-store-link:focus-visible{outline:3px solid #88df38;outline-offset:4px}
+.download-store-link[hidden]{display:none!important}
+@media(max-width:480px){.download-store-badges{gap:2px 8px}.download-store-apple img{width:130px}.download-store-google img{width:155px}}
