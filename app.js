@@ -272,7 +272,7 @@
     const count = Number(Boolean(storeUrl('android'))) + Number(Boolean(storeUrl('ios')));
     if(count) $('[data-i18n="faq4A"]').textContent = t('readyFaq');
     // Download badges use the configured official store destinations.
-    $('[data-download-store]').forEach(link => {
+    $$('[data-download-store]').forEach(link => {
       const url = storeUrl(link.dataset.downloadStore);
       link.hidden = !url;
       if (url) link.href = url;
