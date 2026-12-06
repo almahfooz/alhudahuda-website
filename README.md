@@ -1,52 +1,30 @@
 # alhudahuda website
 
-English and Arabic marketing and onboarding website for alhudahuda. This is a buildless static Site. Publish the website folder with the Sites source workflow.
+Public English and Arabic marketing website at https://alhudahuda.com/. This is a buildless static website, deployed from `main` through the existing GitHub Pages workflow.
 
-## Content and scope
+## Current design
 
-- Company name stays lowercase: `alhudahuda`.
-- English tagline: `Your Online Arabian Marketplace`.
-- Current markets: Malaysia and Nigeria. Upcoming markets: Oman and Indonesia.
-- Website introduces the mobile app and prepares customers, merchants, and delivery partners for onboarding. There is no web store, payment processing, account registration, or personal-data submission.
-- Phone UI is explicitly labeled as an illustrative app experience, not a screenshot of the production app.
-- Service coverage, ordering, payment and delivery availability are qualified by location and rollout. No unsupported fees, delivery promises, testimonials, or usage statistics are included.
+The 6 December 2026 redesign uses the approved flat bird logo and lowercase two-colour wordmark, a four-tab homepage banner, marketplace categories, customer and partner introductions, market selection, FAQs, and app download links. Malaysia and Nigeria are current markets; Oman and Indonesia are marked coming soon.
 
-## Connect official app links
+The homepage is `index.html`, with presentation in `styles.css` and interactions/translations in `app.js`. Images, fonts, and their licences are in `assets/`. The artwork is an illustrative app preview. Product availability and onboarding depend on location; this website does not process orders, payments, registrations, or personal-data submissions. Partner enquiries open an email draft to support@alhudahuda.com.
 
-Edit `site-config.js` to add verified HTTPS `androidUrl` and `iosUrl` values. Until supplied, buttons open a platform-specific explanation of link availability. The shared status text and FAQ automatically adapt when one or both URLs are added. Do not use API/backend URLs as download links.
+## Languages and links
 
-## Language and interactions
+Use `?lang=en` or `?lang=ar` to open a language directly. The switch changes the page direction and accessible labels and remembers the language on this domain. The selected market is also remembered locally. Policy links retain the chosen language. All images and fonts are local; there are no third-party analytics or external font calls.
 
-- `?lang=en` and `?lang=ar` open the relevant language. The switch updates `lang`, `dir`, title, descriptions, visible text and accessible labels.
-- Language preference is the only persistent browser setting. Checklist progress remains in memory and is not submitted.
-- Accessible role tabs support arrow keys, Home and End; dialogs support Escape, backdrop dismissal and focus restoration.
-- Checklists vary by role and country, include upcoming-market notices, preserve current-session progress and have a print layout.
-- All assets and fonts are hosted locally. No third-party trackers, external font calls or analytics are included.
+Official app links are in `index.html`. App Store availability remains subject to region and release approval. The homepage no longer uses the legacy `site-config.js`, `hero-carousel.js`, or brand refinement stylesheets.
 
-## Design and assets
+## Run and publish
 
-Brand teal `#073B3A`, warm ivory and sage, with white and bright green (`#88df38`) wordmarks matching the supplied brand reference. DM Sans, DM Serif Display, Outfit and Noto Sans Arabic are self-hosted; licenses are in `assets/`. Body, supporting and interface text are enlarged; every original hero headline font-size is preserved.
+Open `index.html` directly or serve this directory with any static web server. No package installation or build command is needed.
 
-Hero asset saved in this project: `assets/arabian-still-life.png`.
+Changes merged into `main` run `.github/workflows/deploy-pages.yml` and publish the repository to GitHub Pages. Keep `CNAME` set to `alhudahuda.com`. Update the version query on homepage CSS and JavaScript links when replacing these files, so returning visitors receive a matching set of files.
 
-Generation method: built-in Image Generation tool. Final prompt:
-
-> Use case: ads-marketing. Create one premium photographic hero image for the alhudahuda Arabian marketplace website. Asset will occupy the right half of a luxury editorial web page, portrait ratio about 4:5. A beautiful curated Arabian lifestyle still life in warm Mediterranean morning light: a refined brass Arabic dallah coffee pot and two small ivory coffee cups on a pale travertine table, a shallow handmade dark olive ceramic bowl holding glossy dates, a small elegant unlabelled amber oud perfume bottle, a softly folded cream linen fabric with a subtle woven edge. Organic olive branches at edge. Background a sand-colored plaster wall with a broad pointed architectural arch opening with muted deep teal (#073B3A) interior, gentle palm-frond shadows, elegant textured surfaces. Objects arranged naturally in lower two thirds leaving quiet airy space above. Palette chalk ivory, warm sand, deep muted forest teal, restrained bronze. Photography like a considered upscale design magazine, realistic materials and natural light, tactile, slightly filmic, professional art direction, visually rich but minimal. No text, no lettering, no logos, no UI, no watermarks, no price tags, no people, no generic shopping bag. Not a flat illustration or 3D render. Return a high-quality portrait image suited to a 700 px wide website hero.
-
-The user-supplied bird-and-parcel icon is used unchanged in the header, footer, app illustration, download section and favicon. The lowercase wordmark uses white `alhuda` and bright green `huda`, following the second supplied logo. The full second reference image is used for sharing metadata. Country line illustrations remain SVG.
+The existing privacy, acceptable-use, shipping, returns and account-deletion pages are retained. They use their own styles/scripts and can be updated separately. Earlier homepage versions remain in Git history.
 
 ## Verification
 
-- JavaScript syntax checks.
-- HTML IDs, internal fragments, local asset references and all 143 translation keys checked.
-- Desktop English and Arabic reviewed in the browser.
-- Mobile English and Arabic checked in 390px and 375px iframe viewports; no horizontal overflow.
-- Role selection, market selection, checklist progress, Arabic mobile menu, upcoming-market messaging, Android and iPhone availability dialogs checked.
-- Typography and supplied-logo revision reviewed in desktop English/Arabic and mobile English/Arabic on 2026-10-28; Arabic caption uses a horizontal reading direction.
-- Temporary responsive QA fixture removed before publication.
-
-New Site is owner-private by default. Audience changes are managed through Sites.
-
+The redesigned homepage has been reviewed in English and Arabic at desktop, tablet and phone widths, including role tabs, category and partner dialogs, country selection, the mobile menu, and FAQ expansion. Release checks also cover JavaScript syntax, unique HTML IDs, internal fragments, local assets, translations, preserved policy files, and the GitHub Pages deployment.
 
 ## Nigerian marketplace policies (27 November 2026)
 
@@ -63,3 +41,4 @@ Content is based on the mobile app Terms of Service (`src/app/terms.tsx`, blob `
 The wallet is explicitly described as inactive for real money. The proposed hold-until-fulfilment and vendor settlement flow is not represented as an active or approved escrow service. No new refund deadline or unconditional refund guarantee is introduced; legal consumer rights remain unaffected. Background references consulted: [FCCPC consumer rights](https://fccpc.gov.ng/consumers/consumer-rights-responsibilities/rights-responsibilities/) and [Paystack acceptable use](https://paystack.com/terms).
 
 These are static content changes only: no app/backend, payment processing, keys, settlement settings or database changes are included. Publish through the existing GitHub Pages workflow on `main`.
+
