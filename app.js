@@ -42,7 +42,7 @@ function renderSlide() {
   if (data.join) primary.dataset.join = data.join; else delete primary.dataset.join;
   $('#hero-secondary').textContent = content.secondary;
   $('#hero-secondary').href = data.secondaryHref;
-  $('#hero-photo').src = `assets/${data.image}`;
+  $('#hero-photo').src = `assets/${data.image}?v=20261206-3`;
   $('#hero-photo').alt = content.alt;
   $('#hero-image-caption').textContent = content.caption;
   $('#hero-panel').dataset.slide = String(slide);
