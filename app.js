@@ -1,344 +1,177 @@
 'use strict';
 
-(() => {
-  const $ = (selector) => document.querySelector(selector);
-  const $$ = (selector) => [...document.querySelectorAll(selector)];
-  const english = {};
-  $$('[data-i18n]').forEach(el => { english[el.dataset.i18n] = el.textContent; });
-  $$('[data-i18n-html]').forEach(el => { english[el.dataset.i18nHtml] = el.innerHTML; });
-  $$('[data-i18n-aria]').forEach(el => { english[el.dataset.i18nAria] = el.getAttribute('aria-label'); });
-  $$('[data-i18n-alt]').forEach(el => { english[el.dataset.i18nAlt] = el.alt; });
-  Object.assign(english, {
-    footerDescription: 'Your Online Arabian Marketplace.\nRooted in culture. Connected by community.',
-    androidTitle: 'alhudahuda for Android', iosTitle: 'alhudahuda for iPhone',
-    androidPending: 'The official Google Play download link is not available on this website yet. It will be added here when it is ready.',
-    iosPending: 'The official App Store download link is not available on this website yet. It will be added here when it is ready.',
-    marketCurrent: 'Prepare for onboarding in {market}. Confirm local service coverage with the team.',
-    marketUpcoming: '{market} is coming soon. Use this checklist to prepare; onboarding and launch dates are not yet confirmed.',
-    progress: '{done} of {total} ready', openMenu: 'Open menu', closeMenu: 'Close menu',
-    readyLinks: 'Follow the official store link for your device. Availability may vary by market.',
-    partialLinks: 'Some download links are still being prepared. Select your device to check availability.',
-    readyFaq: 'Choose Google Play for Android or the App Store for iPhone in the app section. Store availability can vary by market. Follow the installation instructions shared by our team during onboarding.',
-    brandHome: 'alhudahuda home',
-    pageTitle: 'alhudahuda | Your Online Arabian Marketplace',
-    metaDescription: 'Discover alhudahuda, your online Arabian marketplace. Explore the app, our markets in Malaysia and Nigeria, and onboarding for customers, merchants and delivery partners. Oman and Indonesia are coming soon.'
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const english = Object.fromEntries($$('[data-i18n]').map(el => [el.dataset.i18n, el.innerHTML]));
+const arabic = {
+  skip:'انتقل إلى المحتوى', navDiscover:'اكتشف',navHow:'كيف يعمل',navCommunity:'كن شريكاً معنا',navHelp:'المساعدة',navMarkets:'أسواقنا',getApp:'احصل على التطبيق',chooseMarket:'اختر السوق',malaysia:'ماليزيا',nigeria:'نيجيريا',oman:'عُمان',indonesia:'إندونيسيا',nextMarkets:'عُمان وإندونيسيا — قريباً',slogan:'سوقك العربي عبر الإنترنت',
+  tabAll:'تعرّف على الهدهد',tabAllSub:'أقرب إلى ما تحب',tabShop:'تسوّق معنا',tabShopSub:'اكتشف مفضلاتك اليومية',tabSell:'انمُ معنا',tabSellSub:'انقل متجرك إلى الإنترنت',tabDeliver:'وصّل معنا',tabDeliverSub:'تواصل مع مجتمعك',
+  discoverEyebrow:'كل ما تحب، أقرب إليك',discoverTitle:'احتياجات يومية.<br>بروح عربية.',discoverIntro:'من وجبتك المفضلة إلى عطر يعبّر عنك. اكتشف المتاجر المحلية والمنتجات التي تحبها، في مكان واحد.',foodTitle:'المأكولات والمطاعم',foodText:'مذاق يشبه البيت، يصل إليك.',fragranceTitle:'العود والعطور',fragranceText:'روائح تحمل حكايات.',fashionTitle:'الأزياء والبوتيكات',fashionText:'أسلوبك. وتقاليدك.',groceryTitle:'البقالة والمزيد',groceryText:'احتياجاتك الصغيرة، بكل سهولة.',
+  oneApp:'تطبيق واحد. وإمكانات أكثر.',previewNote:'معاينة توضيحية للتطبيق',howEyebrow:'اكتشف. اطلب. واستمتع.',howTitle:'مفضلاتك القادمة.<br>على بُعد نقرات.',howIntro:'طريقة أبسط للتواصل مع المتاجر واكتشاف المنتجات التي تحبها.',step1Title:'اكتشف مفضلاتك',step1Text:'حدّد موقعك وتصفّح المتاجر والمنتجات المتاحة بالقرب منك.',step2Title:'اختر ما تحب',step2Text:'أضف منتجاتك إلى السلة وراجع المبلغ الإجمالي وخيارات الدفع المتاحة في التطبيق.',step3Title:'ابقَ على اطلاع',step3Text:'تابع طلبك وتواصل مع التاجر أو شريك التوصيل خلال رحلته إليك.',startExploring:'ابدأ الاكتشاف',coverageNote:'تختلف المنتجات وخيارات الدفع والتوصيل حسب الموقع.',
+  communityEyebrow:'معاً، نصنع أشياء جميلة',communityTitle:'سوق واحد.<br>ومجتمع متكامل.',communityIntro:'وراء كل طلب متجر محلي وشريك توصيل وعلاقة جديدة. لك مكان بيننا.',customerLabel:'للعملاء',customerTitle:'اكتشف المزيد<br>مما تحب.',customerText:'اكتشف مفضلاتك العربية وتواصل مع المتاجر المحلية، أينما يأخذك يومك.',customerCta:'ابدأ رحلتك كعميل',merchantLabel:'للتجّار',merchantTitle:'عميلك القادم<br>بانتظارك.',merchantText:'اعرض منتجاتك عبر الإنترنت وأدر طلباتك وعرّف مجتمعاً أوسع بمتجرك.',merchantCta:'انضم كتاجر',deliveryLabel:'لشركاء التوصيل',deliveryTitle:'أوصل ما يحبّونه<br>إلى أبوابهم.',deliveryText:'ساعد الطلبات المحلية على الوصول إلى وجهتها، وابقَ على تواصل مع العملاء والتجّار.',deliveryCta:'انضم كشريك توصيل',
+  marketsEyebrow:'جذور محلية. وآفاق جديدة.',marketsTitle:'أماكن مختلفة.<br>وروابط مشتركة.',marketsText:'نقرّب المتاجر العربية والمجتمعات في ماليزيا ونيجيريا. والمزيد قادم.',marketsNote:'تختلف تغطية الخدمة وإتاحة انضمام الشركاء حسب المدينة.',currentMarket:'استكشف هذا السوق',comingSoon:'قريباً',
+  faqEyebrow:'نحن هنا للمساعدة',faqTitle:'أسئلة مهمة.<br>وإجابات بسيطة.',faqIntro:'بعض المعلومات المفيدة قبل أن تبدأ.',contactTeam:'تواصل مع فريقنا',faq1Q:'ما هو alhudahuda؟',faq1A:'alhudahuda هو سوق عربي عبر الإنترنت يجمع العملاء والتجّار وشركاء التوصيل. اكتشف المأكولات والعطور والأزياء والمنتجات اليومية من خلال تطبيق الهاتف.',faq2Q:'أين يمكنني استخدام alhudahuda؟',faq2A:'أسواقنا الحالية هي ماليزيا ونيجيريا. تحقّق من موقعك في التطبيق للاطلاع على المتاجر المتاحة وتغطية التوصيل. عُمان وإندونيسيا قريباً، ولم تُعلن مواعيد الإطلاق بعد.',faq3Q:'هل يمكنني تقديم طلب عبر هذا الموقع؟',faq3A:'يتم التسوّق وإتمام الطلبات عبر تطبيق alhudahuda. يساعدك هذا الموقع على استكشاف السوق والوصول إلى التطبيق والتعرّف على طريقة الانضمام إلى مجتمعنا.',faq4Q:'كيف أنضم كتاجر أو شريك توصيل؟',faq4A:'اختر «انضم كتاجر» أو «انضم كشريك توصيل» أعلاه للاطلاع على خطوات الاستعداد في سوقك. سيؤكّد فريق alhudahuda شروط الأهلية والمستندات المطلوبة وإتاحة الانضمام.',faq5Q:'ما خيارات الدفع والتوصيل المتاحة؟',faq5A:'تعتمد وسائل الدفع ورسوم التوصيل والتغطية على سوقك وموقعك. راجع الخيارات والمبلغ الإجمالي المعروض في التطبيق قبل تأكيد الطلب.',faq6Q:'هل يتوفر التطبيق على أندرويد وآيفون؟',faq6A:'ستجد روابطنا الرسمية على Google Play وApp Store أدناه. تعتمد إتاحة التطبيق على منطقتك والموافقة على إصداره. إذا لم تظهر صفحة التطبيق بعد، تواصل مع فريقنا للحصول على أحدث معلومات الوصول.',
+  downloadEyebrow:'خذ سوقك معك أينما ذهبت',downloadTitle:'أشياء تحبها.<br>على بُعد نقرة.',downloadText:'سوقك العربي عبر الإنترنت.<br>ابدأ عندما تكون مستعداً.',getItOn:'احصل عليه من',viewOn:'اعرضه على',storeNote:'تختلف إتاحة التطبيق حسب المنطقة والموافقة على الإصدار.',closerTag:'أقرب إلى ما تحب.',footerTag:'متجذّر في الثقافة.<br>ومتصل بالمجتمع.',footerExplore:'استكشف',footerJoin:'انضم إلى المجتمع',forCustomers:'للعملاء',forMerchants:'للتجّار',forDelivery:'لشركاء التوصيل',footerHelp:'المساعدة والأسئلة الشائعة',footerPolicies:'معلومات مفيدة',privacy:'سياسة الخصوصية',acceptableUse:'الاستخدام المقبول',shipping:'سياسة الشحن',returns:'الإرجاع واسترداد المبالغ',deleteAccount:'حذف الحساب',copyright:'© 2026 ALHUDAHUDA SERVICES. جميع الحقوق محفوظة.',footerCountries:'ماليزيا · نيجيريا · والمزيد قريباً'
+};
+
+function readPreference(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch { return fallback; } }
+function savePreference(key, value) { try { localStorage.setItem(key, value); } catch {} }
+const requestedLanguage = new URLSearchParams(window.location.search).get('lang');
+let language = ['en', 'ar'].includes(requestedLanguage) ? requestedLanguage : (readPreference('alhudahuda-language', 'en') === 'ar' ? 'ar' : 'en');
+let country = readPreference('alhudahuda-country', 'MY') === 'NG' ? 'NG' : 'MY';
+let slide = 0;
+let dialogContext = null;
+let dialogOpener = null;
+let toastTimer;
+const text = (en, ar) => language === 'ar' ? ar : en;
+const countryName = () => country === 'MY' ? text('Malaysia','ماليزيا') : text('Nigeria','نيجيريا');
+const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const slides = [
+  {image:'arabian-still-life.png',en:{title:'Closer to<br>what you <span>love.</span>',description:'The flavours, fragrances and everyday finds that feel like home. Discover them all with alhudahuda.',primary:'Discover the app',secondary:'Explore the marketplace',caption:'A taste of home. A world of discovery.',alt:'Arabian coffee, dates and oud perfume in warm sunlight'},ar:{title:'أقرب إلى<br>ما <span>تحب.</span>',description:'نكهات وعطور ومنتجات يومية تشبه البيت. اكتشفها جميعاً مع alhudahuda.',primary:'اكتشف التطبيق',secondary:'استكشف السوق',caption:'مذاق يشبه البيت. وعالم من الاكتشاف.',alt:'قهوة عربية وتمور وعطر عود في ضوء الشمس'},href:'#download',secondaryHref:'#discover'},
+  {image:'hero-customers.webp',en:{title:'A world of<br><span>favourites.</span>',description:'From familiar flavours to something wonderfully new. Explore Arabian shops and products in your local community.',primary:'Start shopping',secondary:'See how it works',caption:'Discover. Order. Enjoy.',alt:'Shopping in alhudahuda with Arabian products around a phone'},ar:{title:'عالم من<br><span>المفضلات.</span>',description:'من النكهات المألوفة إلى اكتشافات جديدة. تصفّح المتاجر العربية والمنتجات في مجتمعك المحلي.',primary:'ابدأ التسوّق',secondary:'تعرّف على طريقة العمل',caption:'اكتشف. اطلب. واستمتع.',alt:'تطبيق alhudahuda محاط بمنتجات عربية'},href:'#download',secondaryHref:'#how-it-works'},
+  {image:'hero-merchants.webp',en:{title:'Your business.<br><span>New possibilities.</span>',description:'Bring your shop to more people. Showcase your products, manage your orders and grow with your community.',primary:'Become a merchant',secondary:'Meet the community',caption:'Local businesses. Wider connections.',alt:'Merchant catalogue and parcels in alhudahuda'},ar:{title:'متجرك.<br><span>وفرص جديدة.</span>',description:'أوصل متجرك إلى المزيد من الناس. اعرض منتجاتك وأدر طلباتك وانمُ مع مجتمعك.',primary:'انضم كتاجر',secondary:'تعرّف على مجتمعنا',caption:'متاجر محلية. وروابط أوسع.',alt:'كتالوج التاجر والطرود في alhudahuda'},href:'#community',secondaryHref:'#community',join:'merchant'},
+  {image:'hero-delivery.webp',en:{title:'Every delivery.<br><span>A connection.</span>',description:'Be part of the journey from local shops to happy doorsteps. Discover delivery opportunities with alhudahuda.',primary:'Become a delivery partner',secondary:'Meet the community',caption:'Good things, on their way.',alt:'Delivery tracking and rider chat in alhudahuda'},ar:{title:'كل توصيل.<br><span>ورابط جديد.</span>',description:'كن جزءاً من الرحلة من المتاجر المحلية إلى أبواب العملاء. اكتشف فرص التوصيل مع alhudahuda.',primary:'انضم كشريك توصيل',secondary:'تعرّف على مجتمعنا',caption:'أشياء جميلة، في الطريق إليك.',alt:'تتبّع التوصيل ومحادثة المندوب في alhudahuda'},href:'#community',secondaryHref:'#community',join:'delivery'}
+];
+
+function renderSlide() {
+  const data = slides[slide], content = data[language];
+  $('#hero-title').innerHTML = content.title;
+  $('#hero-description').textContent = content.description;
+  const primary = $('#hero-primary');
+  primary.textContent = content.primary; primary.href = data.href;
+  if (data.join) primary.dataset.join = data.join; else delete primary.dataset.join;
+  $('#hero-secondary').textContent = content.secondary;
+  $('#hero-secondary').href = data.secondaryHref;
+  $('#hero-photo').src = `assets/${data.image}`;
+  $('#hero-photo').alt = content.alt;
+  $('#hero-image-caption').textContent = content.caption;
+  $('#hero-panel').dataset.slide = String(slide);
+  $('#hero-panel').setAttribute('aria-labelledby',`hero-tab-${slide}`);
+  $$('[data-slide]').forEach(el => {const selected=Number(el.dataset.slide)===slide;el.setAttribute('aria-selected',String(selected));el.tabIndex=selected?0:-1;});
+}
+
+function renderCountry() {
+  $('#country-label').textContent = countryName();
+  $('#country-trigger').setAttribute('aria-label',text(`Choose market: ${countryName()}`,`اختر السوق: ${countryName()}`));
+  $('#hero-market-text').textContent = text(`Discover alhudahuda in ${countryName()}`,`اكتشف alhudahuda في ${countryName()}`);
+  $$('[data-country]').forEach(button=>{ $('.country-check',button).textContent=button.dataset.country===country?'✓':'';button.setAttribute('aria-pressed',String(button.dataset.country===country)); });
+  $$('[data-select-country]').forEach(button=>{const selected=button.dataset.selectCountry===country;button.setAttribute('aria-pressed',String(selected));$('.market-choice',button).textContent=selected?'✓':'';});
+}
+
+function setLanguage(next) {
+  language = next === 'ar' ? 'ar' : 'en';
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+  $$('[data-i18n]').forEach(el=>{el.innerHTML=language==='ar'?(arabic[el.dataset.i18n]??english[el.dataset.i18n]):english[el.dataset.i18n];});
+  const toggle=$('#language-toggle');toggle.textContent=language==='ar'?'English':'العربية';toggle.lang=language==='ar'?'en':'ar';toggle.setAttribute('aria-label',text('Switch to Arabic','Switch to English'));
+  $('#menu-toggle').setAttribute('aria-label',text('Open menu','فتح القائمة'));
+  $('[data-close]').setAttribute('aria-label',text('Close dialog','إغلاق النافذة'));
+  $('.desktop-nav').setAttribute('aria-label',text('Main navigation','القائمة الرئيسية'));
+  $('#mobile-menu').setAttribute('aria-label',text('Mobile navigation','قائمة الهاتف'));
+  $('.hero').setAttribute('aria-label',text('Discover alhudahuda','اكتشف alhudahuda'));
+  $$('.brand').forEach(el=>el.setAttribute('aria-label',text('alhudahuda home','الصفحة الرئيسية لـ alhudahuda')));
+  $('.how-visual>img').alt=text('alhudahuda shopping app surrounded by Arabian coffee, dates and fragrances','تطبيق alhudahuda للتسوّق محاط بالقهوة العربية والتمور والعطور');
+  $$('.community-image img').forEach((el,i)=>el.alt=text(['Discover products through the alhudahuda app','Products and parcels beside the alhudahuda merchant catalogue','Delivery tracking and rider communication in alhudahuda'][i],['اكتشف المنتجات عبر تطبيق alhudahuda','منتجات وطرود بجانب كتالوج التاجر في alhudahuda','تتبّع التوصيل والتواصل مع المندوب في alhudahuda'][i]));
+  $$('.store-badge').forEach((el,i)=>el.setAttribute('aria-label',text(`View alhudahuda on ${i===0?'Google Play':'the App Store'}`,`اعرض alhudahuda على ${i===0?'Google Play':'App Store'}`)));
+  $$('.hero-tabs')[0].setAttribute('aria-label',text('Explore alhudahuda','استكشف alhudahuda'));
+  $$('[data-language]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.language===language)));
+  renderSlide();renderCountry();
+  if(dialogContext)renderDialog();
+  savePreference('alhudahuda-language',language);
+  $$('a[href^="https://alhudahuda.com/"]').forEach(link=>{
+    const url = new URL(link.href);
+    if(url.pathname.endsWith('.html')){url.searchParams.set('lang',language);link.href=url.href;}
   });
-  const arabic = {
-    "policyAcceptable-Use": "سياسة الاستخدام المقبول",
-    "policyShipping": "سياسة الشحن والتوصيل",
-    "policyReturns": "سياسة الإرجاع واسترداد الأموال",
+  try { const url = new URL(window.location.href); url.searchParams.set('lang',language); history.replaceState(null,'',url); } catch {}
+}
 
-    skip:'انتقل إلى المحتوى', mainNav:'التنقل الرئيسي', mobileNav:'قائمة الهاتف',
-    navDiscover:'اكتشف', navHow:'كيف يعمل', navMarkets:'أسواقنا', navJoin:'انضم إلينا', navFaq:'الأسئلة الشائعة',
-    getApp:'احصل على التطبيق', openMenu:'افتح القائمة', closeMenu:'أغلق القائمة',
-    heroEyebrow:'عالم مألوف. صلة جديدة.',
-    heroTitle:'سوقك العربي<br><em>عبر الإنترنت.</em>',
-    heroDescription:'نكهات وعطور ومنتجات تحبّها. اكتشف المتاجر والمنتجات العربية، وتواصل مع التجّار المحليين، كل ذلك عبر تطبيق alhudahuda.',
-    joinCommunity:'انضم إلى مجتمعنا', heroAvailable:'في ماليزيا ونيجيريا. وقريباً في أسواق جديدة.',
-    heroAlt:'قهوة عربية وتمر وعطر عود وقماش كتاني تحت ضوء الشمس الدافئ',
-    photoTag:'متجذّر في الثقافة.', photoTitle:'أقرب إلى ما تألفه.', photoText:'اختيارات عربية ترافقك أينما أخذتك الحياة.',
-    heroSide:'ثقافة · مجتمع · تواصل',
-    benefitLocal:'اكتشف التجّار المحليين', benefitMobile:'لأجهزة أندرويد وآيفون', benefitDelivery:'من الاكتشاف إلى التوصيل', benefitCommunity:'مجتمع يتجاوز الحدود',
-    discoverEyebrow:'عالم alhudahuda', discoverTitle:'اختيارات مألوفة.<br><em>واكتشافات جديدة.</em>',
-    discoverDescription:'أكثر من مجرد مكان للبحث عن المنتجات. مساحة تجمعك بالنكهات والتقاليد والمتاجر المستقلة التي تمنح مجتمعك شعور الألفة والانتماء.',
-    foodTitle:'الطعام والمطاعم', foodText:'من الأطباق المألوفة إلى وجبتك العربية المفضلة القادمة.', foodTag:'مذاق الألفة',
-    perfumeTitle:'العود والعطور', perfumeText:'اكتشف روائح مميزة وعالم صناعة العطور العربية.', perfumeTag:'أثر يدوم',
-    fashionTitle:'الأزياء والبوتيكات', fashionText:'اكتشف أسلوبك وتفاصيل تعكس الذوق والتقاليد الأصيلة.', fashionTag:'أناقة كل يوم',
-    pantryTitle:'البقالة والمزيد', pantryText:'مكونات مألوفة واحتياجات يومية أصبحت أقرب إليك.', pantryTag:'تفاصيل الحياة اليومية',
-    categoryNote:'اكتشف المتاجر والمنتجات المتاحة في التطبيق. تختلف الخيارات بحسب الموقع.',
-    phoneAria:'تصوّر توضيحي لتجربة تطبيق alhudahuda', phoneGreeting:'أقرب إلى ما تألفه.', phoneLocal:'اكتشف اختياراتك المحلية المفضلة',
-    phoneFeatureSmall:'شيء مألوف.', phoneFeatureBig:'وشيء مميّز.', phoneFood:'طعام', phoneOud:'عود', phoneStyle:'أزياء',
-    phoneCommunityTitle:'مجتمعك المحلي', phoneCommunityText:'اكتشف المتاجر وابنِ علاقات جديدة.', previewCaption:'تصوّر توضيحي لتجربة التطبيق',
-    howEyebrow:'تطبيق واحد. عالم من الخيارات.', howTitle:'من هاتفك،<br><em>إلى باب منزلك.</em>',
-    howDescription:'يبدأ اكتشافك القادم مع alhudahuda. تصفّح وتواصل واطلب عبر تطبيقنا على الهاتف.',
-    step1Title:'ابدأ رحلتك معنا', step1Text:'احصل على التطبيق وسجّل باستخدام رقم هاتفك. تصبح دولة التسجيل سوقك الافتراضي.',
-    step2Title:'اكتشف ما تحب', step2Text:'تصفّح المتاجر والمنتجات المتاحة في منطقتك، من الطعام العربي إلى العطور والأزياء.',
-    step3Title:'اطلب عبر التطبيق', step3Text:'اطّلع على خيارات الدفع والتوصيل المتاحة في سوقك، ثم تابع طلبك عبر التطبيق.',
-    findApp:'اكتشف التطبيق', howNote:'يعتمد توفر الطلب والدفع والتوصيل على موقعك ومرحلة إطلاق الخدمة.',
-    marketsEyebrow:'جذور محلية. آفاق أوسع.', marketsTitle:'مجتمع ينمو.<br><em>وصلة تجمعنا.</em>',
-    marketsDescription:'بدأت رحلتنا في ماليزيا ونيجيريا، وتأتي عُمان وإندونيسيا في المرحلة القادمة. يضيف كل سوق متاجره المحلية ومجتمعه إلى alhudahuda.',
-    currentMarket:'سوق حالي', comingSoon:'قريباً', onTheHorizon:'خطوتنا القادمة',
-    malaysia:'ماليزيا', nigeria:'نيجيريا', oman:'عُمان', indonesia:'إندونيسيا', omanSoon:'عُمان — قريباً', indonesiaSoon:'إندونيسيا — قريباً',
-    malaysiaText:'اختيارات عربية تتصل بالحياة المحلية.', nigeriaText:'اكتشافات جديدة ومجتمع أقرب إليك.',
-    omanText:'الفصل القادم من حكايتنا العربية.', indonesiaText:'روابط جديدة عبر آفاق أوسع.',
-    exploreOnboarding:'دليل الانضمام', marketNote:'تختلف تغطية الخدمة وإمكانية الانضمام بحسب المدينة. لم تُعلن بعد مواعيد إطلاق الأسواق القادمة.',
-    joinEyebrow:'لك مكان بيننا', joinTitle:'لننمو <em>معاً.</em>',
-    joinDescription:'اكتشف دورك في مجتمع alhudahuda واستعد لخطوات الانضمام.', chooseRole:'اختر دورك',
-    shopper:'عميل', merchant:'تاجر', delivery:'شريك توصيل', checklistButton:'قائمة الاستعداد للانضمام',
-    joinNote:'تُحدَّد خطوات الانضمام وفقاً لسوقك. سيؤكد فريقنا المتطلبات والخطوات التالية.',
-    faqEyebrow:'مزيد من الوضوح', faqTitle:'أسئلة مهمة.<br><em>وإجابات بسيطة.</em>',
-    faqDescription:'معلومات تساعدك قبل الانضمام إلى مجتمع alhudahuda.', onboardingGuide:'اطّلع على دليل الانضمام',
-    faq1Q:'ما هو alhudahuda؟',
-    faq1A:'alhudahuda سوق عربي عبر الإنترنت يجمع العملاء والتجّار وشركاء التوصيل من خلال تطبيق على الهاتف. يساعدك على اكتشاف المتاجر والمنتجات العربية واختياراتك اليومية في سوقك المحلي.',
-    faq2Q:'هل يمكنني التسوّق عبر هذا الموقع؟',
-    faq2A:'يتم التسوّق من خلال تطبيق alhudahuda على أندرويد وآيفون. يعرّفك هذا الموقع بمجتمعنا، ويوضح لك كيفية البدء، ويساعدك على الاستعداد للانضمام.',
-    faq3Q:'أين يتوفر alhudahuda؟',
-    faq3A:'أسواقنا الحالية هي ماليزيا ونيجيريا. تعتمد تغطية الخدمة وإمكانية الطلب والانضمام على مدينتك ومرحلة الإطلاق. عُمان وإندونيسيا قريباً، ولم تُعلن مواعيد الإطلاق بعد.',
-    faq4Q:'كيف أحصل على التطبيق؟',
-    faq4A:'استخدم خيارات أندرويد وآيفون في قسم التطبيق. ستُضاف روابط المتاجر الرسمية عند توفرها. إذا كنت تشارك في جلسة انضمام، فاتبع تعليمات التثبيت التي يقدمها فريق alhudahuda.',
-    faq5Q:'كيف ينضم التجّار وشركاء التوصيل؟',
-    faq5A:'اختر دورك من قسم «انضم إلينا» وافتح قائمة الاستعداد. جهّز معلومات متجرك أو بيانات التوصيل، ثم اتبع خطوات التسجيل والتحقق التي يقدمها فريق alhudahuda لسوقك.',
-    faq6Q:'ما خيارات الدفع والتوصيل المتاحة؟',
-    faq6A:'تختلف طرق الدفع وإمكانية إتمام الطلب وتغطية التوصيل والرسوم بحسب السوق. راجع الخيارات المعروضة في التطبيق وأكّد التفاصيل خلال الانضمام. قد تكون بعض الخدمات في مرحلة تجريبية.',
-    faq7Q:'أين أحصل على المساعدة أثناء الانضمام؟',
-    faq7A:'اطلب من ممثل فريق alhudahuda أثناء الانضمام قناة الدعم الرسمية لسوقك. يمكن للفريق مساعدتك في الوصول إلى التطبيق والتسجيل وإجراءات التحقق.',
-    downloadEyebrow:'اكتشافك القادم أقرب مما تتصور', downloadTitle:'سوق متكامل.<br><em>في متناول يدك.</em>',
-    downloadDescription:'خذ معك شيئاً من الألفة. ابدأ رحلتك مع alhudahuda على أندرويد أو آيفون.',
-    androidApp:'تطبيق أندرويد', iosApp:'تطبيق آيفون', storePending:'ستُضاف روابط التنزيل الرسمية هنا عند توفرها.',
-    sealText:'أقرب إلى ما تحب.', footerDescription:'سوقك العربي عبر الإنترنت.\nمتجذّر في الثقافة. يجمعه المجتمع.',
-    footerExplore:'اكتشف', footerCommunity:'انضم إلى المجتمع', forCustomers:'للعملاء', forMerchants:'للتجّار', forDelivery:'لشركاء التوصيل',
-    footerHelp:'معلومات مفيدة', privacy:'خصوصية الموقع', copyright:'© 2026 alhudahuda. جميع الحقوق محفوظة.', backTop:'إلى الأعلى',
-    closeDialog:'أغلق النافذة', checklistEyebrow:'تبدأ رحلتك القادمة من هنا', checklistTitle:'استعد للانضمام.',
-    checklistDescription:'دليل بسيط للاستعداد للانضمام إلى alhudahuda.', yourRole:'دورك', yourMarket:'سوقك',
-    checklistLocal:'للاستعداد فقط؛ هذه ليست استمارة تسجيل.',
-    checklistDisclaimer:'سيؤكد فريقنا الأهلية والمستندات المطلوبة وتوفر الخدمة في سوقك. اختيار عناصر القائمة لا يرسل أي معلومات ولا يُكمل التسجيل.',
-    printChecklist:'اطبع القائمة', done:'تم', appAccess:'الوصول إلى التطبيق',
-    downloadOnboarding:'تشارك في جلسة انضمام؟ اتبع تعليمات التثبيت التي يشاركها فريق alhudahuda.', prepareOnboarding:'استعد للانضمام',
-    privacyEyebrow:'حول هذا الموقع',
-    privacy1:'يعرّف هذا الموقع بمنصة alhudahuda ويوفر معلومات حول الانضمام. لا يجمع بيانات التسجيل، ولا يستقبل الطلبات، ولا يعالج المدفوعات.',
-    privacy2:'يُحفظ اختيار اللغة في متصفحك ليتذكر الموقع العربية أو الإنجليزية عند زيارتك التالية. اختيارات قائمة الاستعداد مؤقتة ولا تُرسل إلى فريقنا.',
-    privacy3:'لا يستخدم هذا الموقع أدوات تتبع للإعلانات أو التحليلات. قد تعالج خدمة الاستضافة معلومات الاتصال الأساسية لتشغيل الموقع وحمايته.',
-    privacy4:'تطبيق الهاتف خدمة مستقلة. راجع السياسات والشروط المعروضة في التطبيق قبل التسجيل أو استخدام خدماته.',
-    close:'إغلاق', androidTitle:'alhudahuda لأندرويد', iosTitle:'alhudahuda لآيفون',
-    androidPending:'رابط التنزيل الرسمي من Google Play غير متاح على هذا الموقع بعد. سيُضاف هنا فور جاهزيته.',
-    iosPending:'رابط التنزيل الرسمي من App Store غير متاح على هذا الموقع بعد. سيُضاف هنا فور جاهزيته.',
-    marketCurrent:'استعد للانضمام في {market}. أكّد تغطية الخدمة المحلية مع الفريق.',
-    marketUpcoming:'{market} قريباً. استخدم هذه القائمة للاستعداد؛ لم تُؤكد بعد مواعيد الانضمام والإطلاق.',
-    progress:'تم تجهيز {done} من {total}', readyLinks:'اتبع رابط المتجر الرسمي لجهازك. قد يختلف التوفر بحسب السوق.',
-    partialLinks:'بعض روابط التنزيل لا تزال قيد الإعداد. اختر جهازك للتحقق من التوفر.',
-    readyFaq:'اختر Google Play لأندرويد أو App Store لآيفون من قسم التطبيق. قد يختلف توفر التطبيق بحسب السوق. اتبع تعليمات التثبيت التي يشاركها فريقنا خلال الانضمام.',
-    brandHome:'الصفحة الرئيسية لمنصة alhudahuda', pageTitle:'alhudahuda | سوقك العربي عبر الإنترنت',
-    metaDescription:'اكتشف alhudahuda، سوقك العربي عبر الإنترنت. تعرّف على التطبيق وأسواقنا في ماليزيا ونيجيريا وخطوات الانضمام للعملاء والتجّار وشركاء التوصيل. عُمان وإندونيسيا قريباً.'
-  };
-  const dictionaries = { en: english, ar: arabic };
-  const roles = {
-    en: {
-      shopper: {
-        kicker:'For the curious. And the familiar.', title:'Find a little more of what you love.',
-        description:'Discover Arabian favourites and local shops in one place. Get ready to explore your community through the alhudahuda app.',
-        steps:[['Set up your account','Have your phone number ready and register in your home market.'],['Discover your local shops','Explore the merchants and products available in your area.'],['Check your options','Review payment and delivery availability before placing an order.']],
-        checklist:['Have an Android phone or iPhone and an accessible mobile number ready.','Confirm the country phone code for your registration market.','Follow the official app installation instructions from the onboarding team.','Prepare your profile and delivery address details for registration in the app.','Review local availability, payment options and delivery details with the team.']
-      },
-      merchant: {
-        kicker:'For the businesses that bring us together.', title:'Give your shop a new way to connect.',
-        description:'From restaurants and perfume shops to boutiques and everyday essentials, prepare to introduce your business to the alhudahuda community.',
-        steps:[['Introduce your business','Prepare your business name, contact details and operating location.'],['Prepare your catalogue','Gather clear product photos, descriptions, prices and availability.'],['Complete onboarding','Our team will explain verification, order handling and the next steps for your market.']],
-        checklist:['Prepare your business name, operating address and primary contact details.','Gather product or menu photos, descriptions, prices and availability.','Have your business documents ready for review if requested by the team.','Prepare to discuss order handling, fulfilment and delivery arrangements.','Confirm verification, fees and settlement arrangements with the onboarding team before joining.']
-      },
-      delivery: {
-        kicker:'For the people who keep communities moving.', title:'Be the connection that brings it home.',
-        description:'Help connect local merchants and customers. Get ready to explore delivery opportunities as alhudahuda grows in your market.',
-        steps:[['Tell us about your area','Prepare your contact details, location and the areas you can serve.'],['Prepare for verification','Our team will explain the identity and vehicle information needed for your market.'],['Learn the delivery process','Understand collection, delivery, customer communication and support before starting.']],
-        checklist:['Have your contact details and a smartphone ready.','Identify your preferred service area and availability.','Prepare identity and vehicle information, if applicable, for the team to review.','Confirm local eligibility, documentation and delivery requirements with the team.','Review the delivery process, payment arrangements and support procedures before starting.']
-      }
-    },
-    ar: {
-      shopper: {
-        kicker:'لمن يحب الاكتشاف وما يألفه.', title:'اكتشف المزيد مما تحب.',
-        description:'اختيارات عربية ومتاجر محلية في مكان واحد. استعد لاستكشاف مجتمعك عبر تطبيق alhudahuda.',
-        steps:[['أنشئ حسابك','جهّز رقم هاتفك وسجّل في سوقك المحلي.'],['اكتشف المتاجر القريبة','تصفّح التجّار والمنتجات المتاحة في منطقتك.'],['راجع خياراتك','تحقق من توفر الدفع والتوصيل قبل تقديم الطلب.']],
-        checklist:['جهّز هاتف أندرويد أو آيفون ورقم هاتف يمكنك الوصول إليه.','تأكد من رمز الاتصال الخاص بدولة التسجيل.','اتبع تعليمات تثبيت التطبيق الرسمية التي يقدمها فريق الانضمام.','جهّز بيانات ملفك الشخصي وعنوان التوصيل للتسجيل في التطبيق.','راجع توفر الخدمة وخيارات الدفع وتفاصيل التوصيل المحلية مع الفريق.']
-      },
-      merchant: {
-        kicker:'للمتاجر التي تجمعنا.', title:'امنح متجرك طريقة جديدة للتواصل.',
-        description:'من المطاعم ومتاجر العطور إلى البوتيكات والاحتياجات اليومية، استعد لتقديم نشاطك التجاري إلى مجتمع alhudahuda.',
-        steps:[['عرّف بنشاطك التجاري','جهّز اسم النشاط وبيانات التواصل وموقع العمل.'],['جهّز قائمة منتجاتك','اجمع صوراً واضحة للمنتجات وأوصافها وأسعارها ومدى توفرها.'],['أكمل خطوات الانضمام','سيوضح فريقنا إجراءات التحقق وإدارة الطلبات والخطوات التالية في سوقك.']],
-        checklist:['جهّز اسم النشاط التجاري وعنوانه وبيانات التواصل الأساسية.','اجمع صور المنتجات أو قائمة الطعام مع الأوصاف والأسعار ومدى التوفر.','جهّز مستندات نشاطك التجاري للمراجعة إذا طلبها الفريق.','استعد لمناقشة إدارة الطلبات وتجهيزها وترتيبات التوصيل.','أكّد إجراءات التحقق والرسوم وترتيبات التسوية مع فريق الانضمام قبل البدء.']
-      },
-      delivery: {
-        kicker:'لمن يصلون المجتمعات ببعضها.', title:'كن حلقة الوصل حتى باب المنزل.',
-        description:'ساهم في ربط التجّار المحليين بالعملاء. استعد لاكتشاف فرص التوصيل مع نمو alhudahuda في سوقك.',
-        steps:[['عرّف بمنطقة عملك','جهّز بيانات التواصل وموقعك والمناطق التي تستطيع خدمتها.'],['استعد للتحقق','سيوضح فريقنا بيانات الهوية والمركبة المطلوبة في سوقك.'],['تعرّف على خطوات التوصيل','افهم إجراءات الاستلام والتسليم والتواصل مع العميل والدعم قبل البدء.']],
-        checklist:['جهّز بيانات التواصل وهاتفاً ذكياً.','حدّد منطقة الخدمة المفضلة وأوقات تفرّغك.','جهّز بيانات الهوية والمركبة، إن وجدت، لمراجعتها من الفريق.','أكّد الأهلية المحلية والمستندات ومتطلبات التوصيل مع الفريق.','راجع إجراءات التوصيل وترتيبات الدفع والدعم قبل البدء.']
-      }
-    }
-  };
+function notify(message) {
+  clearTimeout(toastTimer);const toast=$('#toast');toast.textContent=message;toast.hidden=false;
+  toastTimer=setTimeout(()=>{toast.hidden=true;},4500);
+}
 
-  let language = 'en';
-  let activeRole = 'shopper';
-  let selectedMarket = 'MY';
-  let selectedStore = 'android';
-  let lastFocus = null;
-  const completed = new Set();
-  const countries = { MY:'malaysia', NG:'nigeria', OM:'oman', ID:'indonesia' };
-  const t = key => dictionaries[language][key] ?? english[key] ?? key;
-  const interpolate = (key, values) => Object.entries(values).reduce((value,[name,replacement]) => value.replaceAll(`{${name}}`,replacement),t(key));
+function chooseCountry(next, announce=true) {
+  country=next==='NG'?'NG':'MY';savePreference('alhudahuda-country',country);renderCountry();
+  $('#country-menu').hidden=true;$('#country-trigger').setAttribute('aria-expanded','false');
+  if(announce)notify(text(`${countryName()} selected. Check local availability in the app.`,`تم اختيار ${countryName()}. تحقّق من الخدمات المحلية المتاحة في التطبيق.`));
+}
 
-  function setLanguage(next, persist = true) {
-    language = next === 'ar' ? 'ar' : 'en';
-    document.documentElement.lang = language;
-    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-    $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
-    $$('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
-    $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label',t(el.dataset.i18nAria)));
-    $$('[data-i18n-alt]').forEach(el => { el.alt = t(el.dataset.i18nAlt); });
-    $$('.brand').forEach(el => el.setAttribute('aria-label',t('brandHome')));
-    const toggle = $('#language-toggle');
-    toggle.querySelector('span').textContent = language === 'en' ? 'العربية' : 'English';
-    toggle.querySelector('span').lang = language === 'en' ? 'ar' : 'en';
-    toggle.setAttribute('aria-label',language === 'en' ? 'Switch to Arabic' : 'التبديل إلى الإنجليزية');
-    $$('[data-lang]').forEach(el => el.setAttribute('aria-pressed',String(el.dataset.lang === language)));
-    $$('[data-policy-link]').forEach(el => {
-      const url = new URL(el.getAttribute('href'), location.href);
-      url.searchParams.set('lang', language);
-      el.setAttribute('href', url.pathname + url.search);
-    });
-    document.title = t('pageTitle');
-    $('meta[name="description"]').content = t('metaDescription');
-    $('meta[property="og:title"]').content = t('pageTitle');
-    $('meta[property="og:description"]').content = t('metaDescription');
-    $('#menu-toggle').setAttribute('aria-label',t($('#mobile-nav').hidden ? 'openMenu' : 'closeMenu'));
-    renderRole();
-    renderChecklist();
-    renderDownloadDialog();
-    updateStoreStatus();
-    if (persist) {
-      try { localStorage.setItem('alhudahuda-language',language); } catch {}
-      try { const url = new URL(location.href); url.searchParams.set('lang',language); history.replaceState(null,'',url); } catch {}
-    }
-  }
+const categoryData = {
+  food:{icon:'food',title:'foodTitle',en:{description:'Familiar flavours, new favourites and food that brings people together. Discover the restaurants available in your local marketplace.',tags:['Arabian meals','Restaurant favourites','Coffee & treats']},ar:{description:'نكهات مألوفة ومفضلات جديدة وطعام يجمع الناس. اكتشف المطاعم المتاحة في سوقك المحلي.',tags:['وجبات عربية','مفضلات المطاعم','القهوة والحلويات']}},
+  fragrance:{icon:'perfume',title:'fragranceTitle',en:{description:'Explore the world of Arabian perfumery. Find local shops offering distinctive fragrances and thoughtful gifts.',tags:['Oud','Perfume','Bakhoor']},ar:{description:'استكشف عالم العطور العربية. اعثر على متاجر محلية تقدّم روائح مميزة وهدايا جميلة.',tags:['العود','العطور','البخور']}},
+  fashion:{icon:'fashion',title:'fashionTitle',en:{description:'Discover Arabian fashion and boutiques. Explore clothing and accessories that bring personal style and tradition together.',tags:['Abayas','Clothing','Accessories']},ar:{description:'اكتشف الأزياء العربية والبوتيكات. تصفّح الملابس والإكسسوارات التي تجمع الأسلوب الشخصي والتقاليد.',tags:['العباءات','الملابس','الإكسسوارات']}},
+  grocery:{icon:'grocery',title:'groceryTitle',en:{description:'Bring familiar ingredients and everyday essentials closer. Explore the grocery shops and products available in your area.',tags:['Dates','Spices','Pantry essentials']},ar:{description:'قرّب المكونات المألوفة والاحتياجات اليومية إليك. تصفّح متاجر البقالة والمنتجات المتاحة في منطقتك.',tags:['التمور','التوابل','أساسيات المطبخ']}}
+};
 
-  function renderRole() {
-    const content = roles[language][activeRole];
-    $('#role-kicker').textContent = content.kicker;
-    $('#role-title').textContent = content.title;
-    $('#role-description').textContent = content.description;
-    $('#role-steps').replaceChildren(...content.steps.map(([title,text], index) => {
-      const li = document.createElement('li');
-      const num = document.createElement('span'); num.className = 'role-step-number'; num.textContent = String(index+1).padStart(2,'0');
-      const body = document.createElement('div'); const heading = document.createElement('h4'); heading.textContent = title;
-      const paragraph = document.createElement('p'); paragraph.textContent = text;
-      body.append(heading,paragraph); li.append(num,body); return li;
-    }));
-    $$('.role-tabs button').forEach(button => {
-      const selected = button.dataset.role === activeRole;
-      button.setAttribute('aria-selected',String(selected)); button.tabIndex = selected ? 0 : -1;
-    });
-    $('#role-panel').setAttribute('aria-labelledby',`tab-${activeRole}`);
-  }
+const roleData = {
+  customer:{icon:'bag',en:{title:'Your next discovery starts here.',description:'Get ready to explore the shops and products in your local alhudahuda community.',steps:['Open the app and create your customer account.','Select your country and add your delivery location.','Browse available shops and review checkout options.']},ar:{title:'اكتشافك القادم يبدأ هنا.',description:'استعد لاستكشاف المتاجر والمنتجات في مجتمع alhudahuda المحلي.',steps:['افتح التطبيق وأنشئ حساب العميل.','اختر بلدك وأضف موقع التوصيل.','تصفّح المتاجر المتاحة وراجع خيارات إتمام الطلب.']}},
+  merchant:{icon:'store',en:{title:'Let’s bring your business online.',description:'Prepare the essentials below, then contact our team about merchant onboarding in your market.',steps:['Your business name, shop address and contact details.','Product photos, descriptions and prices.','Business and verification information requested by the team.']},ar:{title:'لننقل متجرك إلى الإنترنت.',description:'جهّز المعلومات التالية، ثم تواصل مع فريقنا بشأن انضمام التجّار في سوقك.',steps:['اسم نشاطك التجاري وعنوان المتجر وبيانات التواصل.','صور المنتجات وأوصافها وأسعارها.','معلومات النشاط التجاري والتحقّق التي يطلبها الفريق.']}},
+  delivery:{icon:'bike',en:{title:'Connect your community.',description:'Interested in delivering with alhudahuda? Prepare these details and ask our team about opportunities in your city.',steps:['Your contact details and preferred delivery area.','A smartphone with internet and location services.','Identity and vehicle details requested during onboarding.']},ar:{title:'تواصل مع مجتمعك.',description:'هل ترغب في التوصيل مع alhudahuda؟ جهّز هذه المعلومات واستفسر من فريقنا عن الفرص في مدينتك.',steps:['بيانات التواصل ومنطقة التوصيل المفضلة.','هاتف ذكي مزوّد بالإنترنت وخدمات الموقع.','بيانات الهوية والمركبة المطلوبة أثناء الانضمام.']}}
+};
 
-  function setRole(role) {
-    if (!roles.en[role]) return;
-    activeRole = role;
-    $('#checklist-role').value = role;
-    renderRole(); renderChecklist();
+function renderDialog() {
+  if(!dialogContext)return;
+  const {type,key}=dialogContext;
+  if(type==='category') {
+    const data=categoryData[key],content=data[language];
+    $('#dialog-icon-use').setAttribute('href',`#i-${data.icon}`);
+    $('#dialog-eyebrow').textContent=text('EXPLORE YOUR MARKETPLACE','استكشف سوقك');
+    $('#dialog-title').innerHTML=language==='ar'?arabic[data.title]:english[data.title];
+    $('#dialog-intro').textContent=content.description;
+    $('#dialog-body').innerHTML=`<div class="dialog-tags">${content.tags.map(item=>`<span>${item}</span>`).join('')}</div>`;
+    $('#dialog-actions').innerHTML=`<a href="#download" class="button" data-dialog-download>${text('Explore in the app','استكشف في التطبيق')}</a><button class="button button-outline" data-close>${text('Keep discovering','تابع الاكتشاف')}</button>`;
+    $('#dialog-note').textContent=text('Examples are illustrative. Check the app for products available in your location.','الأمثلة توضيحية. تحقّق من التطبيق لمعرفة المنتجات المتاحة في موقعك.');
+  } else {
+    const data=roleData[key],content=data[language];
+    $('#dialog-icon-use').setAttribute('href',`#i-${data.icon}`);
+    $('#dialog-eyebrow').textContent=text('JOIN THE ALHUDAHUDA COMMUNITY','انضم إلى مجتمع alhudahuda');
+    $('#dialog-title').textContent=content.title;
+    $('#dialog-intro').textContent=content.description;
+    $('#dialog-body').innerHTML=`<div class="dialog-market">${text('Your market','سوقك')}: <strong>${countryName()}</strong></div><ul class="dialog-list">${content.steps.map(item=>`<li>${icon('check')}<span>${item}</span></li>`).join('')}</ul>`;
+    const subject=`alhudahuda ${key} onboarding — ${country==='MY'?'Malaysia':'Nigeria'}`;
+    const body=text(`Hello alhudahuda team,\n\nI would like to learn about joining as a ${key==='delivery'?'delivery partner':key} in ${countryName()}. Please share the next steps and requirements.\n\nThank you.`,`مرحباً فريق alhudahuda،\n\nأرغب في معرفة المزيد عن الانضمام ${key==='merchant'?'كتاجر':key==='delivery'?'كشريك توصيل':'كعميل'} في ${countryName()}. يرجى مشاركة الخطوات والمتطلبات.\n\nشكراً لكم.`);
+    const email=`mailto:support@alhudahuda.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    $('#dialog-actions').innerHTML=key==='customer'?`<a href="#download" class="button" data-dialog-download>${text('Get the app','احصل على التطبيق')}</a><a href="${email}" class="button button-outline">${text('Ask our team','اسأل فريقنا')}</a>`:`<a href="${email}" class="button">${text('Email our team','راسل فريقنا')}</a><a href="#download" class="button button-outline" data-dialog-download>${text('Discover the app','اكتشف التطبيق')}</a>`;
+    $('#dialog-note').textContent=text('Our team will confirm eligibility, verification and availability. This guide does not submit an application.','سيؤكّد فريقنا شروط الأهلية والتحقّق والإتاحة. هذا الدليل لا يقدّم طلب انضمام.');
   }
+}
 
-  function checklistKey(index) { return `${activeRole}:${selectedMarket}:${index}`; }
-  function renderChecklist() {
-    $('#checklist-role').value = activeRole;
-    $('#checklist-market').value = selectedMarket;
-    const isCurrent = selectedMarket === 'MY' || selectedMarket === 'NG';
-    $('#checklist-market-note').textContent = interpolate(isCurrent ? 'marketCurrent' : 'marketUpcoming',{market:t(countries[selectedMarket])});
-    $('#checklist-items').replaceChildren(...roles[language][activeRole].checklist.map((text,index) => {
-      const label = document.createElement('label');
-      const input = document.createElement('input'); input.type = 'checkbox'; input.checked = completed.has(checklistKey(index));
-      input.addEventListener('change',() => { input.checked ? completed.add(checklistKey(index)) : completed.delete(checklistKey(index)); updateProgress(); });
-      const span = document.createElement('span'); span.textContent = text; label.append(input,span); return label;
-    }));
-    updateProgress();
-  }
+function openDialog(type,key,opener) {
+  dialogContext={type,key};dialogOpener=opener;renderDialog();
+  $('#info-dialog').showModal();document.body.classList.add('modal-open');
+}
+function closeDialog() { $('#info-dialog').close(); }
+$('#info-dialog').addEventListener('close',()=>{document.body.classList.remove('modal-open');dialogContext=null;dialogOpener?.focus();});
+$('#info-dialog').addEventListener('click',event=>{if(event.target===$('#info-dialog')){const rect=event.target.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeDialog();}});
 
-  function updateProgress() {
-    const total = roles[language][activeRole].checklist.length;
-    const count = Array.from({length:total},(_,i) => completed.has(checklistKey(i))).filter(Boolean).length;
-    const formatter = new Intl.NumberFormat(language === 'ar' ? 'ar' : 'en');
-    $('#checklist-progress').textContent = interpolate('progress',{done:formatter.format(count),total:formatter.format(total)});
-  }
+document.addEventListener('click',event=>{
+  const target=event.target.closest('button,a');
+  if(target?.matches('[data-slide]')){slide=Number(target.dataset.slide);renderSlide();}
+  if(target?.matches('[data-category]'))openDialog('category',target.dataset.category,target);
+  if(target?.matches('[data-join]')){event.preventDefault();openDialog('role',target.dataset.join,target);}
+  if(target?.matches('[data-close]'))closeDialog();
+  if(target?.matches('[data-dialog-download]')){closeDialog();$('#download').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
+  if(target?.matches('[data-country]')){chooseCountry(target.dataset.country);$('#country-trigger').focus();}
+  if(target?.matches('[data-select-country]'))chooseCountry(target.dataset.selectCountry);
+  if(target?.matches('[data-language]'))setLanguage(target.dataset.language);
+  if(!event.target.closest('.market-picker')){$('#country-menu').hidden=true;$('#country-trigger').setAttribute('aria-expanded','false');}
+  if(target?.matches('.mobile-menu a')){$('#mobile-menu').hidden=true;$('#menu-toggle').setAttribute('aria-expanded','false');}
+});
 
-  function openDialog(id) {
-    const target = $(id);
-    lastFocus = document.activeElement;
-    target.showModal();
-    document.body.classList.add('modal-open');
+$('#language-toggle').addEventListener('click',()=>setLanguage(language==='en'?'ar':'en'));
+$('#country-trigger').addEventListener('click',()=>{const menu=$('#country-menu');menu.hidden=!menu.hidden;$('#country-trigger').setAttribute('aria-expanded',String(!menu.hidden));if(!menu.hidden)$(`[data-country="${country}"]`).focus();});
+$('#menu-toggle').addEventListener('click',()=>{const menu=$('#mobile-menu');menu.hidden=!menu.hidden;$('#menu-toggle').setAttribute('aria-expanded',String(!menu.hidden));$('#menu-toggle').setAttribute('aria-label',menu.hidden?text('Open menu','فتح القائمة'):text('Close menu','إغلاق القائمة'));});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){
+    if(!$('#country-menu').hidden){$('#country-menu').hidden=true;$('#country-trigger').setAttribute('aria-expanded','false');$('#country-trigger').focus();}
+    if(!$('#mobile-menu').hidden){$('#mobile-menu').hidden=true;$('#menu-toggle').setAttribute('aria-expanded','false');$('#menu-toggle').focus();}
   }
-  function closeDialog(dialog) { dialog.close(); }
-  $$('.dialog').forEach(dialog => {
-    dialog.addEventListener('close',() => { if (!$('.dialog[open]')) document.body.classList.remove('modal-open'); if (lastFocus && lastFocus.isConnected) lastFocus.focus({preventScroll:true}); });
-    dialog.addEventListener('click',event => {
-      if(event.target !== dialog) return;
-      const rect = dialog.getBoundingClientRect();
-      if(event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeDialog(dialog);
-    });
-  });
-  $$('[data-close-dialog]').forEach(button => button.addEventListener('click',() => closeDialog(button.closest('dialog'))));
+});
+$$('[data-slide]').forEach(button=>button.addEventListener('keydown',event=>{
+  if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;
+  event.preventDefault();
+  if(event.key==='Home')slide=0;else if(event.key==='End')slide=3;else{const forward=(event.key==='ArrowRight')===(language==='en');slide=(slide+(forward?1:3))%4;}
+  renderSlide();$(`#hero-tab-${slide}`).focus();
+}));
 
-  function storeUrl(platform) {
-    const value = window.ALHUDAHUDA_CONFIG?.[platform === 'android' ? 'androidUrl' : 'iosUrl'];
-    if (!value) return null;
-    try { const url = new URL(value); return url.protocol === 'https:' ? url.href : null; } catch { return null; }
-  }
-  function updateStoreStatus() {
-    const count = Number(Boolean(storeUrl('android'))) + Number(Boolean(storeUrl('ios')));
-    if(count) $('[data-i18n="faq4A"]').textContent = t('readyFaq');
-    // Download badges use the configured official store destinations.
-    $$('[data-download-store]').forEach(link => {
-      const url = storeUrl(link.dataset.downloadStore);
-      link.hidden = !url;
-      if (url) link.href = url;
-      const apple = link.dataset.downloadStore === 'ios';
-      const label = language === 'ar'
-        ? (apple ? 'تنزيل alhudahuda من App Store' : 'تنزيل alhudahuda من Google Play')
-        : (apple ? 'Download alhudahuda on the App Store' : 'Get alhudahuda on Google Play');
-      link.setAttribute('aria-label', label);
-      link.querySelector('img').alt = label;
-    });
-    $$('[data-store]').forEach(button => button.setAttribute('aria-label',`${button.dataset.store === 'android' ? 'Google Play' : 'App Store'} — ${t(storeUrl(button.dataset.store) ? 'getApp' : 'appAccess')}`));
-  }
-  function renderDownloadDialog() {
-    $('#download-dialog-title').textContent = t(selectedStore === 'android' ? 'androidTitle' : 'iosTitle');
-    $('#download-dialog-description').textContent = t(selectedStore === 'android' ? 'androidPending' : 'iosPending');
-  }
-
-  $('#language-toggle').addEventListener('click',() => setLanguage(language === 'en' ? 'ar' : 'en'));
-  $$('[data-lang]').forEach(button => button.addEventListener('click',() => setLanguage(button.dataset.lang)));
-  $('#menu-toggle').addEventListener('click',() => {
-    const nav = $('#mobile-nav'); nav.hidden = !nav.hidden;
-    $('#menu-toggle').setAttribute('aria-expanded',String(!nav.hidden));
-    $('#menu-toggle').setAttribute('aria-label',t(nav.hidden ? 'openMenu' : 'closeMenu'));
-    $('#menu-toggle use').setAttribute('href',nav.hidden ? '#i-menu' : '#i-close');
-  });
-  function closeMenu() {
-    $('#mobile-nav').hidden = true; $('#menu-toggle').setAttribute('aria-expanded','false');
-    $('#menu-toggle').setAttribute('aria-label',t('openMenu')); $('#menu-toggle use').setAttribute('href','#i-menu');
-  }
-  $$('#mobile-nav a').forEach(link => link.addEventListener('click',closeMenu));
-  document.addEventListener('keydown',event => {
-    if(event.key === 'Escape' && !$('#mobile-nav').hidden) { closeMenu(); $('#menu-toggle').focus(); }
-  });
-  const desktopMedia = matchMedia('(min-width: 1061px)');
-  desktopMedia.addEventListener('change',event => { if (event.matches) closeMenu(); });
-  $$('.role-tabs button').forEach(button => {
-    button.addEventListener('click',() => setRole(button.dataset.role));
-    button.addEventListener('keydown',event => {
-      const keys = ['ArrowRight','ArrowLeft','Home','End']; if (!keys.includes(event.key)) return;
-      event.preventDefault();
-      const tabs = $$('.role-tabs button'); const current = tabs.indexOf(button);
-      const direction = language === 'ar' ? -1 : 1;
-      let next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length-1 : (current + (event.key === 'ArrowRight' ? direction : -direction) + tabs.length) % tabs.length;
-      setRole(tabs[next].dataset.role); tabs[next].focus();
-    });
-  });
-  $$('[data-select-role]').forEach(link => link.addEventListener('click',() => setRole(link.dataset.selectRole)));
-  $$('[data-market]').forEach(link => link.addEventListener('click',() => { selectedMarket = link.dataset.market; renderChecklist(); }));
-  $('#open-checklist').addEventListener('click',() => { renderChecklist(); openDialog('#checklist-dialog'); });
-  $('#checklist-role').addEventListener('change',event => setRole(event.target.value));
-  $('#checklist-market').addEventListener('change',event => { selectedMarket = event.target.value; renderChecklist(); });
-  $('#checklist-print').addEventListener('click',() => window.print());
-  $('#privacy-button').addEventListener('click',() => openDialog('#privacy-dialog'));
-  $$('[data-store]').forEach(button => button.addEventListener('click',() => {
-    selectedStore = button.dataset.store;
-    const url = storeUrl(selectedStore);
-    if (url) { window.open(url,'_blank','noopener,noreferrer'); return; }
-    renderDownloadDialog(); openDialog('#download-dialog');
-  }));
-  $('#download-to-guide').addEventListener('click',() => {
-    lastFocus = $('#open-checklist');
-    closeDialog($('#download-dialog'));
-    $('#join').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-    $('#open-checklist').focus({preventScroll:true});
-  });
-  let initialLanguage = 'en';
-  try { initialLanguage = new URLSearchParams(location.search).get('lang') || localStorage.getItem('alhudahuda-language') || 'en'; } catch {}
-  setLanguage(initialLanguage,false);
-})();
+setLanguage(language);
