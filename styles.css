@@ -46,3 +46,10 @@
 .store-buttons .store-badge:hover{transform:translateY(-3px)}
 .store-buttons .store-badge:focus-visible{outline:3px solid #88df38;outline-offset:4px}
 @media(max-width:480px){.store-buttons{gap:8px}.store-buttons .store-badge-google img{width:165px}.store-buttons .store-badge-apple img{width:130px}}
+
+/* Compact footer social brand icons; placeholders until official URLs are supplied. */
+.footer-social{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:17px;max-width:100%}
+.footer-social .social-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--green);box-sizing:border-box}
+.footer-social .social-icon svg{display:block;width:15px;height:15px;fill:currentColor}
+.footer-social a.social-icon:hover{background:var(--green);color:#fff}
+.footer-social a.social-icon:focus-visible{outline:2px solid var(--green);outline-offset:3px}
