@@ -47,9 +47,21 @@
 .store-buttons .store-badge:focus-visible{outline:3px solid #88df38;outline-offset:4px}
 @media(max-width:480px){.store-buttons{gap:8px}.store-buttons .store-badge-google img{width:165px}.store-buttons .store-badge-apple img{width:130px}}
 
-/* Compact footer social brand icons; placeholders until official URLs are supplied. */
+/* Compact footer social brand icons; WhatsApp is active. */
 .footer-social{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:17px;max-width:100%}
 .footer-social .social-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--green);box-sizing:border-box}
 .footer-social .social-icon svg{display:block;width:15px;height:15px;fill:currentColor}
 .footer-social a.social-icon:hover{background:var(--green);color:#fff}
 .footer-social a.social-icon:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+
+/* Direct WhatsApp chat, shared by all countries; no external scripts. */
+.whatsapp-quick-chat{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,calc(env(safe-area-inset-bottom,0px) + 12px));z-index:19;display:flex;flex-direction:row;align-items:center;gap:10px;direction:ltr;color:#133b2b}
+.whatsapp-chat-icon{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:50%;background:#25d366;color:#103c26;box-shadow:0 4px 18px #123b3340;transition:transform .2s}
+.whatsapp-chat-icon svg{width:32px;height:32px;fill:currentColor}
+.whatsapp-chat-label{background:white;border:1px solid #e0e9df;box-shadow:0 3px 15px #123b331a;border-radius:9px;padding:10px 13px;font-size:.85rem;font-weight:700;direction:inherit}
+[dir=rtl] .whatsapp-chat-label{direction:rtl}
+.whatsapp-quick-chat:hover .whatsapp-chat-icon{transform:translateY(-3px);background:#20bf5b}
+.whatsapp-quick-chat:focus-visible{outline:3px solid var(--green);outline-offset:5px;border-radius:12px}
+body.modal-open .whatsapp-quick-chat{visibility:hidden}
+.footer{padding-bottom:80px}
+@media(max-width:760px){.whatsapp-quick-chat{right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px))}.whatsapp-chat-label{display:none}.whatsapp-chat-icon{width:54px;height:54px;flex-basis:54px}.whatsapp-chat-icon svg{width:30px;height:30px}}
