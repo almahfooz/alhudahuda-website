@@ -64,7 +64,7 @@ function setLanguage(next) {
   document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
   // One shared support number for all markets. The visitor sends the message themselves.
   const whatsappMessage = text("Hello alhudahuda, I visited your website and would like to make an enquiry.", "مرحباً alhudahuda، زرت موقعكم الإلكتروني وأود الاستفسار.");
-  const whatsappLink = 'https://wa.me/601136766645?text=' + encodeURIComponent(whatsappMessage);
+  const whatsappLink = 'https://wa.me/2348063202258?text=' + encodeURIComponent(whatsappMessage);
   $$('[data-whatsapp-chat]').forEach(el => {
     el.href = whatsappLink;
     el.setAttribute('aria-label', text('Chat with alhudahuda on WhatsApp', 'تواصل مع alhudahuda عبر واتساب'));
