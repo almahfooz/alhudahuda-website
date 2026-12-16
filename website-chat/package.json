@@ -1,0 +1,22 @@
+{
+  "name": "alhudahuda-website-chat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "esbuild client.js --bundle --format=esm --alias:path=path-browserify --outfile=dist/client.js",
+    "start": "npm run build && node server.mjs",
+    "test": "node --test server.test.mjs"
+  },
+  "dependencies": {
+    "@nexconn/chat": "26.5.1",
+    "@nexconn/engine": "26.5.1",
+    "path-browserify": "^1.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
