@@ -1,0 +1,11 @@
+*{box-sizing:border-box}body{margin:0;background:#f5f9f6;color:#143c30;font:15px/1.5 system-ui,sans-serif}
+main{max-width:780px;margin:auto;display:flex;flex-direction:column;height:100dvh;padding:15px;gap:10px}
+[hidden]{display:none!important}h1{font-size:21px;margin:0}
+button,input,select{border:1px solid #cfdfd3;border-radius:13px;font:inherit;font-size:16px;padding:11px;background:white;color:inherit;min-width:0}
+button{cursor:pointer;background:#004d35;color:white;border:none;font-weight:600}
+button:disabled{opacity:.55}form,#tools{display:flex;gap:6px;align-items:end;flex-wrap:wrap}
+input,select,label{flex:1}label input{display:block;width:100%}
+#thread{overflow:auto;flex:1;min-height:0}
+p{margin:0}#thread p{background:white;border:1px solid #e5ede7;border-radius:14px;border-start-start-radius:3px;margin:6px 0;width:fit-content;max-width:88%;padding:11px 14px;overflow-wrap:anywhere;white-space:pre-wrap}
+#thread .mine{background:#00593c;color:white;margin-inline-start:auto;border-radius:14px;border-start-end-radius:3px}
+#status{font-size:13px;color:#465f55}#access{margin-top:12px}
