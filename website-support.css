@@ -1,0 +1,11 @@
+#web-chat,#support-window{position:fixed;right:max(20px,env(safe-area-inset-right));background:#004d35;color:white;box-shadow:0 6px 24px #002d2630;z-index:20}
+#web-chat{bottom:calc(92px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding:14px 19px;border:0;border-radius:40px;font-size:15px;font-weight:700;cursor:pointer}
+#web-chat svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
+#support-window:not([hidden]){display:flex;flex-direction:column}
+#support-window{bottom:calc(14px + env(safe-area-inset-bottom));width:min(375px,100vw - 28px);height:min(510px,100dvh - 32px - env(safe-area-inset-bottom));border-radius:20px;overflow:hidden;z-index:22}
+#support-window header{position:static;display:flex;align-items:center;justify-content:space-between;padding:9px 12px 9px 19px;color:white;background:#004d35}
+#support-window button{font-size:28px;color:white;cursor:pointer;width:44px;height:44px;border:0;background:transparent}
+#support-window iframe{width:100%;flex:1;min-height:0;background:white;border:0}
+#support-window a{color:#004d35;text-align:center;background:#eef8f0;padding:12px;font-size:14px;font-weight:bold}
+body.modal-open :is(#web-chat,#support-window),#web-chat[aria-expanded=true]{visibility:hidden}
+@media(max-width:760px){#web-chat,#support-window{right:14px}#web-chat{bottom:calc(80px + env(safe-area-inset-bottom));padding:14px;border-radius:50%}#web-chat span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
